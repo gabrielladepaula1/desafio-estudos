@@ -7,104 +7,121 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <style>
 :root{
-  --bg:#0f0f1a; --card:#1a1a2e; --card2:#22223a; --txt:#f2f2f7; --mut:#9a9ab0;
-  --g:#ff6b9d; --v:#4facfe; --ok:#43e97b; --bad:#ff6f6f; --line:#2c2c48;
-  color-scheme:dark;
+  --bg:#f6f5f2; --card:#ffffff; --txt:#1d1d1f; --mut:#6e6e73; --line:#e6e4df;
+  --g:#e5487a; --v:#2f7de1; --ok:#1f9d55; --bad:#d64545; --soft:#faf9f7;
+  --prize:#1d1d1f;
 }
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(1200px 600px at 10% -10%,#2a1640 0%,transparent 60%),radial-gradient(900px 500px at 110% 10%,#0c2a4a 0%,transparent 60%),var(--bg);color:var(--txt);min-height:100vh;padding:env(safe-area-inset-top,0) 16px 40px}
-.wrap{max-width:1060px;margin:0 auto}
-header{text-align:center;padding:28px 0 8px}
-h1{margin:0;font-size:clamp(26px,5vw,38px);letter-spacing:-.5px}
-h1 span{background:linear-gradient(90deg,var(--g),var(--v));-webkit-background-clip:text;background-clip:text;color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;padding:env(safe-area-inset-top,0) 16px 48px;font-size:15px}
+.wrap{max-width:1040px;margin:0 auto}
+header{padding:32px 0 12px;text-align:center}
+h1{margin:0;font-size:30px;font-weight:700;letter-spacing:-.6px}
 .sub{color:var(--mut);margin-top:6px;font-size:14px}
 .status{font-size:13px;color:var(--mut);margin-top:10px;min-height:18px}
 .status.err{color:var(--bad)}
-.progress{margin:14px auto 0;max-width:520px}
-.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--g),var(--v));width:0;transition:width .6s}
+.progress{margin:16px auto 0;max-width:480px}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--txt);width:0;transition:width .5s}
 .pmeta{display:flex;justify-content:space-between;color:var(--mut);font-size:12px;margin-top:6px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-top:20px}
-.card h2{margin:0 0 12px;font-size:18px}
-.rules{font-size:14px;line-height:1.7}
-.rules ul{margin:0;padding-left:20px}
-.rules li b{color:var(--txt)}
-.rules .pts-tag{display:inline-block;min-width:58px;font-weight:800;color:var(--ok)}
-.score{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
-.p{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 18px;position:relative;overflow:hidden;text-align:center}
-.p::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--c)}
-.p.g{--c:var(--g)} .p.v{--c:var(--v)}
-.p .nome{font-size:14px;color:var(--mut);text-transform:uppercase;letter-spacing:2px}
-.p .pts{font-size:clamp(48px,10vw,72px);font-weight:800;line-height:1.1;color:var(--c)}
+
+.prize{background:var(--prize);color:#fff;border-radius:20px;padding:22px 24px;margin-top:20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.prize .ico{font-size:34px}
+.prize .txt{flex:1;min-width:220px}
+.prize .tag{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;opacity:.7}
+.prize h2{margin:4px 0 6px;font-size:20px;font-weight:700}
+.prize p{margin:0;font-size:14px;opacity:.85;line-height:1.5}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:18px}
+.card h2{margin:0 0 12px;font-size:16px;font-weight:700}
+.rules{font-size:14px;line-height:1.6}
+.rules ul{margin:0;padding:0;list-style:none}
+.rules li{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.rules li:first-child{border-top:0;padding-top:0}
+.rules .pts-tag{flex:0 0 58px;font-weight:700;color:var(--ok)}
+
+.score{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.p{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 18px;text-align:center;position:relative}
+.p .nome{font-size:13px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:1.5px}
+.p .pts{font-size:54px;font-weight:700;line-height:1.1;margin-top:4px;color:var(--c)}
 .p .lbl{font-size:12px;color:var(--mut)}
-.p .crown{position:absolute;top:12px;right:14px;font-size:18px;opacity:0}
+.p.g{--c:var(--g)} .p.v{--c:var(--v)}
+.p .crown{position:absolute;top:12px;right:14px;font-size:14px;opacity:0}
 .p.lead .crown{opacity:1}
-.break{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--mut)}
+.break{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--mut)}
 .break b{color:var(--txt)}
+
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .field{display:flex;flex-direction:column;gap:6px}
+.field+.field{margin-top:8px}
 .field label{font-size:12px;color:var(--mut)}
 .field-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-input,select{background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:11px 12px;font-size:15px;width:100%;font-family:inherit}
-input:focus,select:focus{outline:2px solid var(--v);outline-offset:1px}
-.check{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:4px}
+input,select{background:var(--soft);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:15px;width:100%;font-family:inherit}
+input:focus,select:focus{outline:2px solid var(--v);outline-offset:1px;border-color:transparent}
+.check{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:8px}
 .check input{width:auto;accent-color:var(--ok)}
-.who{border-radius:14px;padding:12px;background:var(--card2);border:1px solid var(--line)}
-.who h3{margin:0 0 10px;font-size:14px}
+.who{border-radius:14px;padding:14px;background:var(--soft);border:1px solid var(--line)}
+.who h3{margin:0 0 10px;font-size:14px;font-weight:700}
 .who.g h3{color:var(--g)} .who.v h3{color:var(--v)}
-.who .field+.field{margin-top:8px}
-.hint{font-size:11px;color:var(--mut);margin-top:6px}
-button{border:0;border-radius:14px;padding:13px 18px;font-size:15px;font-weight:700;cursor:pointer;color:#0b0b14;background:linear-gradient(90deg,var(--g),var(--v));font-family:inherit}
-button:hover{filter:brightness(1.08)}
+.hint{font-size:12px;color:var(--mut);margin-top:10px}
+button{border:0;border-radius:10px;padding:11px 18px;font-size:14px;font-weight:600;cursor:pointer;color:#fff;background:var(--txt);font-family:inherit}
+button:hover{opacity:.9}
 button:disabled{opacity:.5;cursor:not-allowed}
-.actions{display:flex;justify-content:flex-end;gap:10px;margin-top:16px;flex-wrap:wrap}
+.actions{display:flex;justify-content:flex-end;gap:10px;margin-top:14px;flex-wrap:wrap}
 .ghost{background:transparent;color:var(--mut);border:1px solid var(--line)}
 .msg{font-size:13px;color:var(--ok);min-height:18px;margin-top:8px}
-.tw{overflow-x:auto;margin-top:6px;border-radius:14px}
+
+.tw{overflow-x:auto;margin-top:4px}
 table{width:100%;border-collapse:collapse;font-size:13px;min-width:900px}
-th,td{padding:9px 6px;text-align:center;border-bottom:1px solid var(--line);vertical-align:top;white-space:nowrap}
-th{font-size:11px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.4px;background:var(--card2)}
+th,td{padding:10px 6px;text-align:center;border-bottom:1px solid var(--line);vertical-align:top;white-space:nowrap}
+th{font-size:11px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.4px}
 th.g{color:var(--g)} th.v{color:var(--v)}
 td.dt{text-align:left;font-weight:600}
-tr.today td{background:rgba(255,255,255,.04)}
-tr.empty td{color:#55557a}
-.pt{font-weight:800}
+tr.today td{background:var(--soft)}
+tr.empty td{color:#b5b3ad}
+.pt{font-weight:700}
 .pt.g{color:var(--g)} .pt.v{color:var(--v)} .pt.t{color:var(--mut)}
 .chips{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:4px}
-.chip{background:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:99px;padding:2px 7px;font-size:11px;font-weight:600}
-.chip:hover{border-color:var(--bad);color:var(--bad);filter:none}
-.tog{background:var(--card2);color:var(--mut);border:1px solid var(--line);border-radius:10px;padding:3px 8px;font-size:13px;font-weight:700}
-.tog.on{background:rgba(67,233,123,.15);color:var(--ok);border-color:var(--ok)}
-.tog:hover{filter:none;border-color:var(--v)}
-.del{background:none;color:var(--bad);border:0;padding:4px 6px;font-size:16px;cursor:pointer;box-shadow:none}
+.chip{background:var(--soft);color:var(--txt);border:1px solid var(--line);border-radius:99px;padding:2px 7px;font-size:11px;font-weight:600}
+.chip:hover{color:var(--bad);border-color:var(--bad)}
+.tog{background:var(--soft);color:var(--mut);border:1px solid var(--line);border-radius:8px;padding:3px 8px;font-size:13px;font-weight:600}
+.tog.on{background:#e7f6ec;color:var(--ok);border-color:#bfe6cd}
+.del{background:none;color:var(--bad);border:0;padding:4px 6px;font-size:15px;cursor:pointer}
 .legend{font-size:12px;color:var(--mut);margin-top:12px;line-height:1.6}
-footer{text-align:center;color:#55557a;font-size:12px;margin-top:26px}
-@media (max-width:560px){.grid{grid-template-columns:1fr}}
+footer{text-align:center;color:#a3a19b;font-size:12px;margin-top:28px}
+@media (max-width:560px){.grid{grid-template-columns:1fr}.score{gap:10px}.p .pts{font-size:42px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 
 <header>
-  <h1>Desafio de <span>Estudos 2027</span></h1>
-  <div class="sub">Gabi &amp; Vinicius · 01/01/2027 → 01/08/2027</div>
+  <h1>Desafio de Estudos 2027</h1>
+  <div class="sub">Gabi &amp; Vinicius · 01/01 → 01/08/2027</div>
   <div class="status" id="status">Conectando…</div>
   <div class="progress">
     <div class="bar"><i id="bar"></i></div>
-    <div class="pmeta"><span id="pDias">0 de 213 dias registrados</span><span id="pRest"></span></div>
+    <div class="pmeta"><span id="pDias">0 de 213 dias</span><span id="pRest"></span></div>
   </div>
 </header>
 
+<section class="prize">
+  <div class="ico">🏆</div>
+  <div class="txt">
+    <div class="tag">Prêmio do campeonato</div>
+    <h2>Um dia em que o vencedor escolhe tudo</h2>
+    <p>Roteiro, comida e atividade.</p>
+  </div>
+</section>
+
 <section class="card rules">
-  <h2>📜 Regras</h2>
+  <h2>Regras</h2>
   <ul>
-    <li><span class="pts-tag">+1 pt</span> <b>Tempo:</b> quem estudar mais minutos no dia ganha 1 ponto. Empate não pontua.</li>
-    <li><span class="pts-tag">+1 pt</span> <b>Questões:</b> a cada 10 questões do dia vale 1 ponto. Todos os registros do dia são somados.</li>
-    <li><span class="pts-tag">+1 pt</span> <b>Simulado completo:</b> cada simulado feito vale 1 ponto.</li>
-    <li><span class="pts-tag">+2 pts</span> <b>Flashcards:</b> concluir os flashcards do dia vale 2 pontos.</li>
-    <li><span class="pts-tag">+2 pts</span> <b>Bíblia:</b> ler a Bíblia por pelo menos 5 minutos no dia vale 2 pontos.</li>
+    <li><span class="pts-tag">+1</span><span><b>Tempo:</b> quem estudar mais minutos no dia ganha 1 ponto. Empate não pontua.</span></li>
+    <li><span class="pts-tag">+1</span><span><b>Questões:</b> a cada 10 questões do dia, 1 ponto. Todos os registros do dia são somados.</span></li>
+    <li><span class="pts-tag">+1</span><span><b>Simulado completo:</b> cada simulado feito vale 1 ponto.</span></li>
+    <li><span class="pts-tag">+2</span><span><b>Flashcards:</b> concluir os flashcards do dia vale 2 pontos.</span></li>
+    <li><span class="pts-tag">+2</span><span><b>Bíblia:</b> ler por pelo menos 5 minutos no dia vale 2 pontos.</span></li>
   </ul>
-  <div class="hint" style="margin-top:10px">Flashcards e Bíblia pontuam para cada um separadamente. Não dependem do outro.</div>
 </section>
 
 <section class="score">
@@ -114,7 +131,7 @@ footer{text-align:center;color:#55557a;font-size:12px;margin-top:26px}
     <div class="pts" id="ptsG">0</div>
     <div class="lbl">pontos</div>
     <div class="break">
-      <span>⏱️ <b id="tG">0</b></span>
+      <span>⏱ <b id="tG">0</b></span>
       <span>📝 <b id="qG">0</b></span>
       <span>🧪 <b id="sG">0</b></span>
       <span>🃏 <b id="fG">0</b></span>
@@ -127,7 +144,7 @@ footer{text-align:center;color:#55557a;font-size:12px;margin-top:26px}
     <div class="pts" id="ptsV">0</div>
     <div class="lbl">pontos</div>
     <div class="break">
-      <span>⏱️ <b id="tV">0</b></span>
+      <span>⏱ <b id="tV">0</b></span>
       <span>📝 <b id="qV">0</b></span>
       <span>🧪 <b id="sV">0</b></span>
       <span>🃏 <b id="fV">0</b></span>
@@ -137,12 +154,12 @@ footer{text-align:center;color:#55557a;font-size:12px;margin-top:26px}
 </section>
 
 <section class="card">
-  <h2>📅 Registrar o dia</h2>
-  <div class="field" style="margin-bottom:14px">
+  <h2>Registrar o dia</h2>
+  <div class="field">
     <label for="data">Dia</label>
     <select id="data"></select>
   </div>
-  <div class="grid">
+  <div class="grid" style="margin-top:14px">
     <div class="who g">
       <h3>Gabi</h3>
       <div class="field"><label>Tempo de estudo (define o total do dia)</label>
@@ -157,8 +174,8 @@ footer{text-align:center;color:#55557a;font-size:12px;margin-top:26px}
       <div class="field"><label>Adicionar simulados completos</label>
         <input id="gs" type="number" min="0" inputmode="numeric" placeholder="ex.: 1">
       </div>
-      <label class="check"><input id="gfc" type="checkbox"> Concluiu os flashcards do dia</label>
-      <label class="check"><input id="gbib" type="checkbox"> Leu a Bíblia por 5 minutos ou mais</label>
+      <label class="check"><input id="gfc" type="checkbox"> Concluiu os flashcards</label>
+      <label class="check"><input id="gbib" type="checkbox"> Leu a Bíblia (5 min ou mais)</label>
     </div>
     <div class="who v">
       <h3>Vinicius</h3>
@@ -174,11 +191,11 @@ footer{text-align:center;color:#55557a;font-size:12px;margin-top:26px}
       <div class="field"><label>Adicionar simulados completos</label>
         <input id="vs" type="number" min="0" inputmode="numeric" placeholder="ex.: 1">
       </div>
-      <label class="check"><input id="vfc" type="checkbox"> Concluiu os flashcards do dia</label>
-      <label class="check"><input id="vbib" type="checkbox"> Leu a Bíblia por 5 minutos ou mais</label>
+      <label class="check"><input id="vfc" type="checkbox"> Concluiu os flashcards</label>
+      <label class="check"><input id="vbib" type="checkbox"> Leu a Bíblia (5 min ou mais)</label>
     </div>
   </div>
-  <div class="hint">Questões e simulados somam a cada envio. Campos de tempo vazios não alteram o tempo já salvo. Marque as caixas só quando realizadas.</div>
+  <div class="hint">Questões e simulados somam a cada envio. Campos de tempo vazios não mudam o tempo salvo.</div>
   <div class="actions">
     <button class="ghost" id="limpar">Limpar</button>
     <button id="salvar">Salvar</button>
@@ -187,7 +204,7 @@ footer{text-align:center;color:#55557a;font-size:12px;margin-top:26px}
 </section>
 
 <section class="card">
-  <h2>📊 Detalhes</h2>
+  <h2>Detalhes</h2>
   <div class="tw">
     <table>
       <thead>
@@ -195,18 +212,16 @@ footer{text-align:center;color:#55557a;font-size:12px;margin-top:26px}
           <th style="text-align:left">Dia</th>
           <th class="g">Tempo</th><th class="g">Questões</th><th class="g">Simulados</th><th class="g">Flashcards</th><th class="g">Bíblia</th>
           <th class="v">Tempo</th><th class="v">Questões</th><th class="v">Simulados</th><th class="v">Flashcards</th><th class="v">Bíblia</th>
-          <th>Pontos do dia</th><th></th>
+          <th>Pontos</th><th></th>
         </tr>
       </thead>
       <tbody id="tbody"></tbody>
     </table>
   </div>
-  <div class="legend">
-    Toque em ✓ ou — nas colunas de Flashcards e Bíblia para marcar ou desmarcar. Toque em um chip de questões para remover um registro. Use o −1 para tirar um simulado.
-  </div>
+  <div class="legend">Toque em ✓ ou — para marcar flashcards e Bíblia. Toque em um chip de questões para remover. Use o −1 para tirar um simulado.</div>
 </section>
 
-<footer>Bons estudos, dupla! 💪</footer>
+<footer>Bons estudos, dupla</footer>
 </div>
 
 <script>
@@ -240,7 +255,7 @@ function fmt(min){ return Math.floor(min/60)+'h'+String(min%60).padStart(2,'0');
 
 function ent(p, day){
   const r = rows[day] || {};
-  const qs = (r[p+'_qs']) || [];
+  const qs = r[p+'_qs'] || [];
   return {
     m: r[p+'_min'] || 0,
     qs,
@@ -260,8 +275,7 @@ function pontos(day){
   const fG = g.fc?2:0, fV = v.fc?2:0;
   const bG = g.bib?2:0, bV = v.bib?2:0;
   return {
-    g,v,
-    tG,tV,qG,qV,
+    g,v,tG,tV,qG,qV,
     sG:g.sim, sV:v.sim,
     fG,fV,bG,bV,
     G: tG+qG+g.sim+fG+bG,
@@ -293,7 +307,7 @@ function render(){
   $('cardV').classList.toggle('lead', T.V>T.G);
 
   $('bar').style.width = Math.round(logged/days.length*100)+'%';
-  $('pDias').textContent = logged+' de '+days.length+' dias registrados';
+  $('pDias').textContent = logged+' de '+days.length+' dias';
   const hoje = iso(new Date());
   const restam = days.filter(s=>s>=hoje && !hasData(s)).length;
   $('pRest').textContent = restam ? restam+' dias pela frente' : '';
@@ -343,7 +357,7 @@ async function carregar(){
   if(error){ setStatus('Erro ao carregar: '+error.message, true); return; }
   rows = {};
   data.forEach(r=>{ rows[r.dia]=r; });
-  setStatus('Sincronizado ✓');
+  setStatus('Sincronizado');
   render();
 }
 
@@ -383,7 +397,7 @@ async function salvar(){
   try{
     await gravar(dia, campos);
     limparCampos();
-    setMsg('Salvo ✓');
+    setMsg('Salvo');
     await carregar();
   }catch(e){
     setStatus('Não foi possível salvar: '+(e.message||e), true);
@@ -445,7 +459,7 @@ async function iniciar(){
   $('data').onchange = limparCampos;
   render();
   await carregar();
-  sb.channel('registros2027-ch')
+  sb.channel('registros2027-v2-ch')
     .on('postgres_changes', {event:'*', schema:'public', table:TABELA}, ()=>carregar())
     .subscribe();
 }
